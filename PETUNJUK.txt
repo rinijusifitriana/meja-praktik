@@ -1,13 +1,1 @@
-Konfigurasi sudah diisi. Username: dewagede. Gunakan password yang dibuat di Supabase. Nonaktifkan pendaftaran umum di dashboard Authentication sebelum publikasi.
-
-MEJA PRAKTIK PREMIUM 3.0 — prototipe PWA
-1. Buat project di https://supabase.com/dashboard.
-2. Authentication > Providers: aktifkan Email dan nonaktifkan pendaftaran pengguna baru. Buat satu pengguna melalui Authentication > Users (email terkonfirmasi).
-3. Isi config.js dengan Project URL, publishable/anon key dan email akun tersebut. Jangan gunakan service_role key atau password dalam file.
-4. Upload semua file (kecuali PETUNJUK.txt jika diinginkan) ke root repository GitHub Pages yang sama. Jangan upload ZIP tanpa ekstraksi.
-5. Buka website HTTPS, login. Android Chrome: Instal aplikasi; iOS Safari: Bagikan > Tambahkan ke Layar Utama; desktop Chrome/Edge: ikon instal.
-6. Uji dengan data fiktif. Logout hanya perangkat ini. Sesi dapat berakhir karena pencabutan, penghapusan data browser, atau kegagalan refresh.
-BATASAN: login adalah gerbang antarmuka, bukan enkripsi data lokal. Kode aplikasi publik. Data pasien tetap tersimpan lokal seperti versi sebelumnya, tidak sinkron dan tidak dihapus saat logout. Jangan gunakan perangkat bersama atau data pasien asli. Tidak ada database cloud pasien. OCR/3D/Auth membutuhkan internet untuk komponen eksternal. Offline penuh tidak dijamin. Browser belum diuji. Untuk keamanan klinis diperlukan backend dengan RLS, enkripsi, audit, dan pengujian.
-
-
-Upload semua file app-part-*.txt bersama file lainnya. Jangan ubah nama file.
+UJI DATA FIKTIF SAJA. Upload semua file ke root GitHub. Laptop: Kirim data perangkat. HP: Ambil data cloud. Sinkronisasi manual; konflik ditolak. Cadangan JSON tidak terenkripsi. Jangan gunakan data pasien asli.

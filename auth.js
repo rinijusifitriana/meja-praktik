@@ -1,3 +1,4 @@
+import {setupSync} from "./cloud-sync.js";
 const el=id=>document.getElementById(id);
 const status=msg=>el("mp-status").textContent=msg;
 const cfg=window.MP_CONFIG||{};
@@ -7,7 +8,7 @@ function unlock(){el("mp-login").hidden=true;el("mp-main").hidden=false;el("mp-m
 if(!started){started=true;(async()=>{try{
 const chunks=await Promise.all(["app-part-1.txt", "app-part-2.txt", "app-part-3.txt"].map(async name=>{const r=await fetch("./"+name);if(!r.ok)throw Error("HTTP "+r.status);return new Uint8Array(await r.arrayBuffer());}));
 const bytes=new Uint8Array(chunks.reduce((n,c)=>n+c.length,0));let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
-const script=document.createElement("script");script.textContent=new TextDecoder("utf-8",{fatal:true}).decode(bytes);document.body.append(script);
+const script=document.createElement("script");script.textContent=new TextDecoder("utf-8",{fatal:true}).decode(bytes);document.body.append(script);const {data}=await client.auth.getSession();if(allowed(data.session))setupSync(client,data.session);
 }catch(e){started=false;lock();status("File aplikasi gagal dimuat. Pastikan semua file diunggah, lalu muat ulang.");console.error(e);}})();}}
 function allowed(session){return !!session && session.user.email?.toLowerCase()===cfg.email.trim().toLowerCase();}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;el("mp-install").hidden=false;});

@@ -3,7 +3,7 @@ export function setupSync(client,session){
 const keys=['pasien','resep','sbar','penyakit','obat','lapinfo','labr','mpFav5'];
 const uid=session.user.id, table='mp31_test_snapshots', marker='mp31_revision_'+uid;
 const panel=document.createElement('section');
-panel.innerHTML='<h2>Cloud Sync 3.1 — Uji coba</h2><p>Hanya data fiktif. Tutup tab aplikasi lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data perangkat</button> <button id="mp31pull">Ambil data cloud</button><p id="mp31status" role="status">Belum disinkronkan.</p>';
+panel.innerHTML='<h2>Cloud Sync 3.2 — Uji coba</h2><p>Hanya data fiktif. Tutup tab aplikasi lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data perangkat</button> <button id="mp31pull">Ambil data cloud</button><p id="mp31status" role="status">Belum disinkronkan.</p>';
 document.getElementById('mp-main').insertBefore(panel,document.getElementById('view'));
 const status=t=>panel.querySelector('#mp31status').textContent=t;
 const db=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('dokterapp',1);r.onupgradeneeded=()=>r.result.createObjectStore('foto');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
@@ -42,4 +42,33 @@ panel.querySelector('#mp31pull').onclick=()=>run(async()=>{
  catch(e){try{await photos(old.photos);for(const k of keys){const v=old.local[k];if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}}catch{}throw e;}
  location.reload();
 });
+
+const autoKey='mp32_auto_test_'+uid, hashKey='mp32_hash_'+uid;
+const hash=async p=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(p))))).map(x=>x.toString(16).padStart(2,'0')).join('');
+const toggle=document.createElement('button');toggle.textContent='Aktifkan Auto Sync (data fiktif)';panel.append(toggle);
+let enabled=localStorage.getItem(autoKey)==='yes';
+function label(){toggle.textContent=enabled?'Nonaktifkan Auto Sync':'Aktifkan Auto Sync (data fiktif)';}
+label();
+async function tick(){
+ if(!enabled||busy||!navigator.onLine||document.hidden||document.getElementById('mp-main').hidden)return;
+ await run(async()=>{
+ const {data:auth,error:ae}=await client.auth.getSession();if(ae||auth.session?.user.id!==uid)return;
+ const local=await snapshot(), h=await hash(local), remote=await read(), base=localStorage.getItem(marker), prior=localStorage.getItem(hashKey);
+ if(!remote){status('Kirim data fiktif secara manual dahulu.');return;}
+ validate(remote.payload);
+ const rh=await hash(remote.payload);
+ if(h===rh){localStorage.setItem(marker,remote.revision);localStorage.setItem(hashKey,h);status('Cloud tersinkronisasi (uji coba).');return;}
+ if(!prior||!base){status('Data berbeda. Gunakan sinkronisasi manual untuk menetapkan salinan awal.');return;}
+ if(remote.revision!==base){status('Cloud berubah. Auto Sync dihentikan agar catatan lokal tidak tertimpa. Ambil data cloud secara manual setelah mencadangkan.');enabled=false;localStorage.removeItem(autoKey);label();return;}
+ if(h===prior){status('Cloud tersinkronisasi (uji coba).');return;}
+ if(JSON.stringify(local).length>4000000)throw Error('Data terlalu besar.');
+ const revision=crypto.randomUUID();
+ const result=await client.from(table).update({payload:local,revision,updated_at:new Date().toISOString()}).eq('user_id',uid).eq('revision',base).select('revision').maybeSingle();
+ if(result.error)throw result.error;if(!result.data)throw Error('Konflik cloud; tidak ditimpa.');
+ localStorage.setItem(marker,revision);localStorage.setItem(hashKey,h);status('Perubahan otomatis dikirim (uji coba).');
+ });
+}
+toggle.onclick=()=>{if(enabled){enabled=false;localStorage.removeItem(autoKey);label();return;}if(!confirm('Aktifkan pengiriman otomatis hanya untuk data FIKTIF? Jangan gunakan data pasien asli.'))return;enabled=true;localStorage.setItem(autoKey,'yes');label();tick();};
+setInterval(tick,10000);window.addEventListener('online',tick);document.addEventListener('visibilitychange',tick);
+
 }

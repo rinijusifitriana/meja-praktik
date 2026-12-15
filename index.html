@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meja Praktik dr. I Dewa Gede Sandhikarana</title>
+<meta name="claude:search" content="Aplikasi praktik dokter dengan beranda pencarian, menu gawat darurat, ringkasan PNPK, draf resep, analisis gas darah (AGD), catatan pasien SOAP, serah terima SBAR, catatan penyakit, daftar obat pribadi, kalkulator klinis (IMT, MAP, GCS, QTc, cairan, indeks Billewicz) dan panduan baca EKG. Tampilan biru tua sederhana untuk ponsel.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f6;--card:#fff;--ink:#14263d;--mute:#56687f;--blue:#1d4e89;--line:#cbd5e1;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1724;--card:#172334;--ink:#e8eef6;--mute:#9fb0c6;--blue:#8cbcf2;--line:#2e4058;--on:#0e1724}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1724;--card:#172334;--ink:#e8eef6;--mute:#9fb0c6;--blue:#8cbcf2;--line:#2e4058;--on:#0e1724}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font:600 1.5rem/1.25 Georgia,serif;margin:8px 0 2px}
+h2{font-size:1.05rem;margin:0 0 8px}
+p{margin:4px 0;color:var(--mute)}
+nav{display:flex;gap:4px;overflow-x:auto;margin:14px 0;border-bottom:2px solid var(--line)}
+nav button{background:none;color:var(--mute);border-radius:0;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--blue);box-shadow:0 -3px 0 var(--blue) inset}
+section,article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px;margin:4px 0}
+button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:9px 14px;background:var(--blue);color:var(--on);cursor:pointer}
+button.q{background:none;color:var(--blue);padding:4px 8px 4px 0}
+output{display:block;font-weight:700;color:var(--blue);margin-top:6px}
+article div{white-space:pre-wrap;overflow-wrap:anywhere}
+li{margin-bottom:8px}
+:root{--bg:#f3f7f6;--card:#fff;--ink:#12302d;--mute:#5b7370;--blue:#0f766e;--line:#dbe7e5;--on:#fff;--sh:0 2px 10px rgba(15,118,110,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1716;--card:#12211f;--ink:#e6f3f1;--mute:#93b0ab;--blue:#5eead4;--line:#223936;--on:#062b27;--sh:none}}
+:root[data-theme=dark]{--bg:#0b1716;--card:#12211f;--ink:#e6f3f1;--mute:#93b0ab;--blue:#5eead4;--line:#223936;--on:#062b27;--sh:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:12px}
+header h1{font:700 1.3rem/1.3 system-ui,sans-serif;margin:0;color:#fff}
+header p{color:#c9efe9;margin:4px 0 0;font-size:.9rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;border:0;gap:6px;margin:0 0 10px;scrollbar-width:none}
+nav button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:500;box-shadow:none}
+nav button[aria-selected=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+section,article{border-radius:16px;border:1px solid var(--line);box-shadow:var(--sh);padding:16px}
+h2{font-size:1rem;color:var(--ink)}
+input,textarea,select{border-radius:10px;padding:11px 12px;font-size:16px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue);outline-offset:0}
+button{border-radius:10px;padding:10px 16px}
+button.q{background:none;color:var(--blue);padding:6px 10px 6px 0;font-weight:600}
+output{background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:600;color:var(--ink);line-height:1.5}
+output:empty{display:none}
+#hm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#hm button{margin:0!important;background:var(--bg);color:var(--blue);border:1px solid var(--line);padding:16px 10px;font-size:.95rem}
+#warn:empty{display:none}
+header{display:flex;align-items:center;gap:12px}
+header div{flex:1}
+#mb{background:rgba(255,255,255,.18);color:#fff;font-size:1.3rem;line-height:1;padding:10px 13px}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;max-width:80vw;flex-direction:column;gap:4px;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;transform:translateX(-105%);transition:transform .2s;z-index:20}
+nav button{width:100%;text-align:left;border:0;border-radius:10px;padding:12px 14px;background:none;font-size:1rem}
+nav button[aria-selected=true]{background:var(--blue);color:var(--on)}
+body.open nav{transform:none;box-shadow:0 0 30px rgba(0,0,0,.25)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}
+body.open #ov{display:block}
+@media(min-width:900px){nav{transform:none;box-shadow:none}#ov,#mb{display:none!important}main{margin-left:270px;max-width:680px}}
+
+main{max-width:1050px;padding:20px} header{padding:20px;border-radius:18px} #hm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #hm button.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-height:86px;padding:12px;background:var(--card);color:var(--ink);border-radius:12px} #hm button.tile:hover{border-color:var(--blue);background:var(--bg)} .tileicon{font-size:22px;color:var(--blue);line-height:1.1}.tile small{font-size:12px;color:var(--mute);font-weight:400}.tile .arrow{position:absolute;right:12px;top:10px;color:var(--blue);font-size:22px}.pagebar{display:flex;align-items:center;gap:16px;margin:0 0 12px}.pagebar strong{color:var(--mute)} details>summary{cursor:pointer;font-weight:650;color:var(--ink);padding:5px 0} details[open]>summary{margin-bottom:12px} nav details{border-bottom:1px solid var(--line);padding:5px 0} nav summary{padding:10px 8px;font-size:14px} nav details button{padding:8px 12px 8px 25px;font-size:14px} nav button[aria-selected=true]{background:var(--blue);color:var(--on)} #hr:empty{display:none} button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px} @media(min-width:900px){main{margin-left:270px;margin-right:20px;max-width:1100px}#hm{grid-template-columns:repeat(3,minmax(0,1fr))}} @media(max-width:480px){main{padding:10px}header{padding:12px}header h1{font-size:1.05rem}header p{font-size:.75rem}section,article{padding:12px;margin-bottom:8px}#hm button.tile{min-height:76px;padding:9px;font-size:.85rem}.tile small{font-size:11px}.tileicon{font-size:18px}}
+
+:root{--bg:#f3f6fa;--card:#fff;--ink:#182b43;--mute:#62748b;--blue:#087f82;--line:#dfe7ef;--on:#fff;--sh:0 4px 18px #172b4510}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101b2b;--card:#19283a;--ink:#edf4fa;--mute:#a9bacd;--blue:#61d6cb;--line:#304258;--on:#102b30}}
+:root[data-theme=dark]{--bg:#101b2b;--card:#19283a;--ink:#edf4fa;--mute:#a9bacd;--blue:#61d6cb;--line:#304258;--on:#102b30}
+body{font-size:14px}main{padding:24px;max-width:1200px}header{background:transparent;color:var(--ink);padding:0 0 18px;border-radius:0;border-bottom:1px solid var(--line);margin-bottom:22px}header h1{color:var(--ink);font-size:17px;letter-spacing:-.4px}header p{color:var(--mute);font-size:12px}#mb{background:#132b45;color:white}.avatar{flex:none!important;width:42px;height:42px;border-radius:14px;background:#dcefed;color:#087f82;display:grid;place-items:center;font-weight:800}nav{background:#12253c;color:#d6e3f1;border:0;padding:24px 14px;width:248px;gap:5px}nav .brand{display:flex;gap:12px;align-items:center;padding:8px 8px 28px;color:white;font-weight:750;font-size:18px}nav .brand small{display:block;color:#91a9c0;font-size:10px;letter-spacing:1.6px}nav .brandmark{background:#168b8b;border-radius:12px;padding:8px;display:flex}nav summary{color:#c3d3e4;font-weight:500;list-style:none;display:flex;align-items:center;gap:10px}nav summary:after{content:'›';margin-left:auto}nav details[open]>summary:after{transform:rotate(90deg)}nav details{border:0}nav button{color:#c3d3e4}nav button[aria-selected=true]{background:#24445e;color:white}nav button:hover,nav summary:hover{background:#203a53;border-radius:9px}nav .navfoot{margin-top:auto;color:#91a9c0;padding:16px 8px;font-size:11px} .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#142d49,#174d60);color:white;padding:26px 28px;border:0;border-radius:20px;min-height:150px;margin-bottom:18px}.hero h2{font-size:clamp(23px,3vw,32px);letter-spacing:-1px;color:white;margin:8px 0}.hero p{color:#b9d9e2;max-width:70%;font-size:13px}.eyebrow{font-size:10px;font-weight:750;letter-spacing:2px;color:#85ded3}.pulseart{position:absolute;right:0;bottom:0;width:36%;height:100%;opacity:.35;pointer-events:none}.searchpanel{padding:0;background:transparent;border:0;box-shadow:none;margin-bottom:20px}.searchwrap{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px 15px;color:var(--mute)}.searchwrap input{background:transparent;border:0;margin:0;padding:12px 0;font-size:14px}.searchwrap input:focus{outline:none}.searchwrap:focus-within{outline:2px solid var(--blue)}.quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.quick button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:12px;padding:7px 12px}.quick button:first-child{color:#b42332;border-color:#e9b8bd;background:#fff0f1}.dashboardmenu{background:none;border:0;box-shadow:none;padding:0}.dashheading{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.dashheading h2{font-size:18px;letter-spacing:-.4px;margin:0}.dashheading span{font-size:11px;color:var(--mute)}#hm{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}#hm button.tile{min-height:118px;padding:15px;gap:5px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);transition:transform .15s,border-color .15s}#hm button.tile:hover{transform:translateY(-2px);background:var(--card);border-color:var(--blue)}.tileicon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--tint,#e2f4f1);color:var(--accent,#087f82);margin-bottom:4px}.tile strong{font-size:14px}.tile small{font-size:11px;line-height:1.4}.tile .arrow{color:var(--mute);font-size:19px;top:16px;right:16px}.tile .count{font-size:10px;color:var(--mute);position:absolute;right:13px;bottom:12px}.dashfoot{font-size:11px;color:var(--mute);margin-top:15px}.pagebar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}.pagebar strong{color:var(--ink)}section,article{border-radius:14px}details>summary{padding:8px 0}#hr:not(:empty){background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin-top:6px}@media(min-width:900px){main{margin-left:248px;margin-right:0;padding:26px 34px;max-width:1500px}#hm{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1400px){#hm{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){main{padding:14px}header{margin-bottom:14px;padding-bottom:12px}header h1{font-size:13px}.avatar{width:34px;height:34px}.hero{padding:18px;min-height:120px}.hero p{max-width:90%}.hero h2{font-size:23px}#hm{gap:8px}#hm button.tile{min-height:105px;padding:11px}.tile strong{font-size:12px}.tile small{font-size:10px}.tile .count{display:none}.dashheading h2{font-size:16px}.quick{gap:5px}.quick button{font-size:11px;padding:6px 9px}}
+#gv:fullscreen{background:var(--bg);overflow:auto;padding:16px}#gv:fullscreen canvas{height:75vh!important}#gv button{margin:3px;font-size:13px}#sk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:4px}#gv canvas{cursor:grab}#gv canvas:active{cursor:grabbing}
+ /* Tahap 10: responsive and accessible controls */
+ main{min-width:0}
+ #view,section,article{min-width:0;overflow-wrap:anywhere}
+ #view img,#view video,#view canvas{max-width:100%}
+ #view table{display:block;max-width:100%;overflow-x:auto}
+ .pagebar{flex-wrap:wrap;gap:8px}
+ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+ @media(max-width:600px){main{padding:10px;margin-left:0}header{padding:14px}section,article{padding:12px}#hm{grid-template-columns:repeat(2,minmax(0,1fr))}#hm button.tile{min-width:0;padding:10px}.tile .arrow{display:none}button{min-height:44px}}
+ @media(max-width:360px){#hm{grid-template-columns:1fr}}
+ @media(min-width:900px){main{margin-left:270px;margin-right:16px;width:auto;max-width:1200px}}
+ @media(prefers-reduced-motion:reduce){nav{transition:none}html{scroll-behavior:auto}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#103b55"><link rel="apple-touch-icon" href="./icon-192.png"><style>
+#mp-login{position:fixed;inset:0;z-index:999999;background:#eef4fa;color:#103b55;display:grid;place-items:center;padding:20px;overflow:auto}#mp-login[hidden]{display:none}#mp-login form{width:min(100%,400px);background:white;padding:24px;border-radius:18px;box-shadow:0 8px 40px #103b5522}#mp-login input,#mp-login button{display:block;width:100%;margin:10px 0;padding:12px}#mp-login input{color:#102c40;background:white;border:1px solid #aab9c5}#mp-login button{background:#103b55;color:white}#mp-account{display:flex;gap:6px;flex-wrap:wrap}
+</style></head>
+<body><div id="mp-login"><form id="mp-form"><h1>Meja Praktik Premium 3.0</h1><p>Akun pribadi</p><label>Username<input id="mp-email" type="text" autocomplete="username" required></label><label>Password<input id="mp-pass" type="password" autocomplete="current-password" required></label><button id="mp-submit" disabled>Masuk</button><p id="mp-status" role="status">Memuat autentikasi…</p><small>Sesi tersimpan pada perangkat ini. Jangan gunakan perangkat bersama.</small></form></div>
+<main inert hidden id="mp-main">
+<header><button id="mb" aria-label="Buka menu">☰</button><div><h1>dr. I Dewa Gede Sandhikarana</h1>
+<p>Ruang kerja klinis pribadi</p></div><div id="mp-account"><button id="mp-install" hidden>Instal</button><button id="mp-logout">Logout</button></div></header>
+<div id="ov"></div>
+<nav id="nav" aria-label="Menu"></nav>
+<div id="view"></div>
+<p id="warn" role="status"></p>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+
+<script src="./config.js"></script>
+<script type="module" src="./auth.js"></script></body>
+</html>

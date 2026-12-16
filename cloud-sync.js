@@ -2,9 +2,10 @@
 export function setupSync(client,session){
 const keys=['pasien','resep','sbar','penyakit','obat','lapinfo','labr','mpFav5'];
 const uid=session.user.id, table='mp31_test_snapshots', marker='mp31_revision_'+uid;
-const panel=document.createElement('section');
-panel.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>Cloud Sync</strong><span id="mp31status" role="status" style="font-size:12px;flex:1">Belum disinkronkan</span></div><details style="margin-top:4px"><summary style="font-size:12px">Pengaturan sinkronisasi</summary><p>Mode uji coba: hanya data fiktif. Tutup tab lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data</button> <button id="mp31pull">Ambil data</button></details>';
-document.getElementById('mp-main').insertBefore(panel,document.getElementById('view'));
+const panel=document.createElement('div');
+panel.style.cssText='position:relative;align-self:center';
+panel.innerHTML='<details><summary style="cursor:pointer;font-size:12px;white-space:nowrap;color:var(--ink)">☁ Cloud</summary><div style="position:absolute;right:0;top:100%;z-index:1000;width:min(280px,80vw);background:var(--card,#fff);color:var(--ink,#123);border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;box-shadow:0 8px 24px #0002"><strong>Cloud Sync · Uji coba</strong><p id="mp31status" role="status" style="font-size:12px">Belum disinkronkan</p><p style="font-size:12px">Hanya data fiktif. Tutup tab lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data</button> <button id="mp31pull">Ambil data</button><div id="mp32toggle"></div></div></details>';
+document.getElementById('mp-account').prepend(panel);
 const status=t=>panel.querySelector('#mp31status').textContent=t;
 const db=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('dokterapp',1);r.onupgradeneeded=()=>r.result.createObjectStore('foto');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 async function photos(replace){
@@ -45,7 +46,7 @@ panel.querySelector('#mp31pull').onclick=()=>run(async()=>{
 
 const autoKey='mp32_auto_test_'+uid, hashKey='mp32_hash_'+uid;
 const hash=async p=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(p))))).map(x=>x.toString(16).padStart(2,'0')).join('');
-const toggle=document.createElement('button');toggle.textContent='Aktifkan Auto Sync (data fiktif)';panel.querySelector('details').append(toggle); toggle.style.marginTop='8px';
+const toggle=document.createElement('button');toggle.textContent='Aktifkan Auto Sync (data fiktif)';panel.querySelector('#mp32toggle').append(toggle); toggle.style.marginTop='8px';
 let enabled=localStorage.getItem(autoKey)==='yes';
 function label(){toggle.textContent=enabled?'Nonaktifkan Auto Sync':'Aktifkan Auto Sync (data fiktif)';}
 label();

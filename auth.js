@@ -6,10 +6,20 @@ let client, started=false, installPrompt;
 function lock(){el("mp-main").hidden=true;el("mp-main").inert=true;el("mp-login").hidden=false;}
 function unlock(){el("mp-login").hidden=true;el("mp-main").hidden=false;el("mp-main").inert=false;
 if(!started){started=true;(async()=>{try{
-const chunks=await Promise.all(["app-part-1.txt", "app-part-2.txt", "app-part-3.txt"].map(async name=>{const r=await fetch("./"+name);if(!r.ok)throw Error("HTTP "+r.status);return new Uint8Array(await r.arrayBuffer());}));
-const bytes=new Uint8Array(chunks.reduce((n,c)=>n+c.length,0));let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
-const script=document.createElement("script");script.textContent=new TextDecoder("utf-8",{fatal:true}).decode(bytes);document.body.append(script);const {data}=await client.auth.getSession();if(allowed(data.session))setupSync(client,data.session);
-}catch(e){started=false;lock();status("File aplikasi gagal dimuat. Pastikan semua file diunggah, lalu muat ulang.");console.error(e);}})();}}
+const view=el("view");
+view.textContent="Memuat aplikasi medis…";
+const chunks=[];
+for(const [i,name] of ["app-part-1.txt","app-part-2.txt","app-part-3.txt"].entries()){
+ view.textContent="Memuat aplikasi ("+(i+1)+"/3)…";
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),90000);
+ try{const r=await fetch("./"+name,{signal:controller.signal});if(!r.ok)throw Error("HTTP "+r.status);chunks.push(await r.blob());}finally{clearTimeout(timer);}
+}
+const url=URL.createObjectURL(new Blob(chunks,{type:"text/javascript;charset=utf-8"}));chunks.length=0;
+view.textContent="Menyiapkan dashboard…";
+try{await new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=url;script.onload=resolve;script.onerror=()=>reject(Error("Skrip gagal dimuat"));document.body.append(script);});}finally{URL.revokeObjectURL(url);}
+if(view.textContent==="Menyiapkan dashboard…")throw Error("Dashboard tidak berhasil dijalankan");
+const {data}=await client.auth.getSession();if(allowed(data.session))setupSync(client,data.session);
+}catch(e){started=false;const v=el("view");v.textContent="Aplikasi gagal dimuat: "+(e.message||"kesalahan pemuatan")+". Coba buka ulang melalui Safari.";const b=document.createElement("button");b.textContent="Coba lagi";b.onclick=()=>location.reload();v.append(document.createElement("br"),b);console.error(e);}})();}}
 function allowed(session){return !!session && session.user.email?.toLowerCase()===cfg.email.trim().toLowerCase();}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;el("mp-install").hidden=false;});
 el("mp-install").onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;el("mp-install").hidden=true;}};

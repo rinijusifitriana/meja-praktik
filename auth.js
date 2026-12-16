@@ -1,4 +1,4 @@
-import {setupSync} from "./cloud-sync.js";
+import {setupSync} from "./cloud-sync.js?v=323";
 const el=id=>document.getElementById(id);
 const status=msg=>el("mp-status").textContent=msg;
 const cfg=window.MP_CONFIG||{};

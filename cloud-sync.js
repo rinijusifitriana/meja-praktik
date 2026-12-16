@@ -3,7 +3,7 @@ export function setupSync(client,session){
 const keys=['pasien','resep','sbar','penyakit','obat','lapinfo','labr','mpFav5'];
 const uid=session.user.id, table='mp31_test_snapshots', marker='mp31_revision_'+uid;
 const panel=document.createElement('section');
-panel.innerHTML='<h2>Cloud Sync 3.2 — Uji coba</h2><p>Hanya data fiktif. Tutup tab aplikasi lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data perangkat</button> <button id="mp31pull">Ambil data cloud</button><p id="mp31status" role="status">Belum disinkronkan.</p>';
+panel.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong>Cloud Sync</strong><span id="mp31status" role="status" style="font-size:12px;flex:1">Belum disinkronkan</span></div><details style="margin-top:4px"><summary style="font-size:12px">Pengaturan sinkronisasi</summary><p>Mode uji coba: hanya data fiktif. Tutup tab lain sebelum sinkronisasi.</p><button id="mp31push">Kirim data</button> <button id="mp31pull">Ambil data</button></details>';
 document.getElementById('mp-main').insertBefore(panel,document.getElementById('view'));
 const status=t=>panel.querySelector('#mp31status').textContent=t;
 const db=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('dokterapp',1);r.onupgradeneeded=()=>r.result.createObjectStore('foto');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
@@ -45,7 +45,7 @@ panel.querySelector('#mp31pull').onclick=()=>run(async()=>{
 
 const autoKey='mp32_auto_test_'+uid, hashKey='mp32_hash_'+uid;
 const hash=async p=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(p))))).map(x=>x.toString(16).padStart(2,'0')).join('');
-const toggle=document.createElement('button');toggle.textContent='Aktifkan Auto Sync (data fiktif)';panel.append(toggle);
+const toggle=document.createElement('button');toggle.textContent='Aktifkan Auto Sync (data fiktif)';panel.querySelector('details').append(toggle); toggle.style.marginTop='8px';
 let enabled=localStorage.getItem(autoKey)==='yes';
 function label(){toggle.textContent=enabled?'Nonaktifkan Auto Sync':'Aktifkan Auto Sync (data fiktif)';}
 label();
